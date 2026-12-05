@@ -327,3 +327,12 @@ dialog .button { min-height: 46px; background: var(--button); color: var(--butto
 }
 
 .plastic { --banner-start: #f6fafc; --banner-end: #e1eff8; }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .read-word {
+    --edge: clamp(0%, calc((var(--read, 10000) - var(--start)) * 100% / var(--length)), 100%);
+    background: linear-gradient(90deg, currentColor var(--edge), #818482 var(--edge));
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}

@@ -437,3 +437,18 @@ article.mosaic-tile .mosaic-copy { position:static; }
 }
 .site-v34 .services-v39 { --mosaic-burgundy: linear-gradient(110deg,#f1f8fc,#e1eff8); }
 @media(max-width:700px){.site-v34 #services.services-v39 .mosaic-main .mosaic-copy { width:60%; } .site-v34 #services.services-v39 .mosaic-main .service-art {width:39%;}}
+
+/* Each product has its own safe area inside the service tile, including on phones. */
+.site-v34 #services.services-v39 .mosaic-tile .service-art {
+  right: 0;
+  bottom: 0;
+}
+.site-v34 #services.services-v39 .mosaic-tile .service-art img {
+  box-sizing: border-box;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: clamp(16px,2vw,34px);
+}
