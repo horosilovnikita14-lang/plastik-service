@@ -1,0 +1,97 @@
+.site-v34 {
+  --catalog-gap: clamp(12px,1.4vw,24px);
+  --catalog-pad: clamp(20px,2.1vw,34px);
+  --product-height: clamp(170px, 16vw, 260px);
+}
+.services-v39 { font:400 16px/1.55 "CSN Manrope",Manrope,sans-serif; }
+.mosaic-heading {scroll-margin-top:85px; margin-bottom:clamp(22px,3vw,42px);}
+.mosaic-heading .kicker {font-size:13px;text-transform:uppercase;color:var(--dim);margin-bottom:12px;}
+.mosaic-heading h2 {font-size:clamp(32px,3.7vw,62px);line-height:1.1;font-weight:600;}
+
+.mosaic-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--catalog-gap);}
+.mosaic-tile {
+  display:flex;flex-direction:column;position:relative;isolation:isolate;
+  min-width:0;overflow:hidden;background:#f4f7f9;
+  border-radius:var(--radius);color:inherit;text-decoration:none;
+}
+.service-slot {display:grid; grid-column:span 2; min-width:0;}
+.service-slot:nth-child(n+4) {grid-column:span 3;}
+.service-art {
+  flex: none;
+  height: var(--product-height);
+  margin: 0;
+  pointer-events: none;
+  clip-path: polygon(0 16%, 100% 0, 100% 100%, 0 100%);
+}
+.service-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mosaic-copy {padding:var(--catalog-pad) var(--catalog-pad) 0;flex:1;display:flex;flex-direction:column;align-items:flex-start;}
+.mosaic-copy h3 {font-size:clamp(22px,1.9vw,32px);font-weight:600;line-height:1.14;letter-spacing:-.04em;}
+.mosaic-copy p {font-size:16px;line-height:1.5;color:var(--muted);max-width:42ch;margin:10px 0 18px;}
+.service-more {display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:auto;padding:0;border:0;background:transparent;color:var(--text);font:inherit;font-weight:600;}
+.service-more-arrow {display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #98a9af;transition:background .2s,color .2s;}
+.service-more-arrow svg {width:17px;}
+.mosaic-tile:is(:hover,:focus-within) .service-more-arrow {background:var(--text);color:white;}
+article.mosaic-tile button::after {content:"";position:absolute;inset:0;}
+.mosaic-tile:focus-visible {outline:2px solid #245a78;outline-offset:3px;}
+@media (min-width:701px) and (max-width:1000px){
+  .mosaic-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .mosaic-grid .service-slot {grid-column:span 1;}
+}
+@media (max-width:700px){
+  .site-v34 {--product-height:clamp(164px,46vw,238px);--catalog-pad:20px;}
+  .mosaic-grid {grid-template-columns:minmax(0,1fr);}
+  .mosaic-grid .service-slot {grid-column:auto;}
+  .mosaic-heading h2 {font-size:30px;}
+}
+
+.site-v34 .panorama-window {
+  display: grid;
+  align-content: start;
+  aspect-ratio: 3 / 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.6vw, 26px);
+  background: linear-gradient(110deg, var(--banner-start), var(--banner-end));
+}
+.panorama-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(.32) brightness(1.18);
+  opacity: .67;
+}
+.panorama-window .product-banner-copy {
+  box-sizing: border-box;
+  width: 61%;
+  padding: clamp(32px, 4.7vw, 84px) 0 clamp(28px, 4vw, 68px) 7%;
+}
+.panorama-window p {
+  max-width: 41ch;
+  color: var(--muted);
+}
+@media (max-width: 740px) {
+  .site-v34 .panorama-window {aspect-ratio: auto; min-height: 270px;}
+  .panorama-window .product-banner-copy {width: 75%; padding: 38px 0 42px 6%;}
+  .panorama-photo {object-position: 62% center;}
+  .panorama-window h2 {font-size: clamp(26px, 5vw, 36px);}
+  .panorama-window p {font-size: 15px; line-height: 1.5;}
+}
+
+@media (max-width: 740px) {
+  .panorama-window::after {
+    content: "";
+    position: absolute;
+    inset: 8% 16% 9% 0;
+    background: linear-gradient(90deg, rgb(246 250 252 / 78%) 35%, rgb(246 250 252 / 64%) 78%, transparent);
+    mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
+    pointer-events: none;
+  }
+}
