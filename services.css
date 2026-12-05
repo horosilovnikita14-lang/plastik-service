@@ -3,11 +3,11 @@
 .mosaic-heading { scroll-margin-top: 85px; }
 .kicker { font-size: 13px; text-transform: uppercase; }
 .mosaic-heading h2, .mosaic-copy h3 { font-weight: 600; }
-.mosaic-tile { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; background: #272727; text-align: left; }
+.mosaic-tile { box-shadow: inset 0 0 0 1px var(--rule); position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; background: #fff; text-align: left; }
 .mosaic-main {grid-area:main} .mosaic-build {grid-area:build} .mosaic-control {grid-area:control} .mosaic-design {grid-area:design} .mosaic-expertise {grid-area:expertise}
 .mosaic-copy { position:relative; z-index:1; }
 .mosaic-copy h3 { font-size:clamp(25px,2vw,39px); line-height:1.14; letter-spacing:-.04em; }
-.mosaic-copy p { margin-top:18px; max-width:40ch; line-height:1.6; color:#c3bcb7; }
+.mosaic-copy p { margin-top:18px; max-width:40ch; line-height:1.6; color:var(--muted); }
 .service-art { pointer-events:none; }
 button.service-more { border:0; background:transparent; }
 article.mosaic-tile:has(button) { cursor:pointer; }
@@ -21,10 +21,10 @@ article.mosaic-tile .mosaic-copy { position:static; }
   gap: 35px;
   margin-bottom: 42px;
 }
-.mosaic-heading .kicker { color: #aaa8a5; font-weight: 400; margin-bottom: 22px; }
+.mosaic-heading .kicker { color: var(--dim); font-weight: 400; margin-bottom: 22px; }
 .mosaic-heading h2 { font-size: clamp(38px, 3.7vw, 84px); line-height: 1.1; }
-.mosaic-heading h2 span { color: #aaa8a5; }
-.mosaic-heading > p { font-size: clamp(17px, 1.2vw, 27px); color: #bcbab7; line-height: 1.6; }
+.mosaic-heading h2 span { color: var(--dim); }
+.mosaic-heading > p { font-size: clamp(17px, 1.2vw, 27px); color: var(--muted); line-height: 1.6; }
 .mosaic-grid {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
@@ -39,7 +39,7 @@ article.mosaic-tile .mosaic-copy { position:static; }
   -webkit-tap-highlight-color: transparent;
 }
 .site-v34 #services .mosaic-tile:focus-visible {
-  outline: 2px solid #f1e8de;
+  outline: 2px solid #245a78;
   outline-offset: 5px;
 }
 .site-v34 #services .service-more {
@@ -49,7 +49,7 @@ article.mosaic-tile .mosaic-copy { position:static; }
   min-height: 44px;
   margin-top: 22px;
   padding: 4px 0;
-  color: #f3ede9;
+  color: var(--text);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.4;
@@ -59,22 +59,22 @@ article.mosaic-tile .mosaic-copy { position:static; }
   place-items: center;
   width: 36px;
   height: 36px;
-  border: 1px solid #ffffff40;
+  border: 1px solid #94a6af;
   border-radius: 50%;
   transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 .site-v34 #services .service-more-arrow svg { width: 18px; height: 18px; }
 @media (hover: hover) {
   .site-v34 #services .mosaic-tile:hover .service-more-arrow {
-    background: #f3ede9;
-    border-color: #f3ede9;
-    color: #272727;
+    background: var(--text);
+    border-color: var(--text);
+    color: #fff;
   }
 }
 .site-v34 #services .mosaic-tile:focus-visible .service-more-arrow {
-  background: #f3ede9;
-  border-color: #f3ede9;
-  color: #272727;
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
 }
 /* Broad facades grow from the bottom edge; there are no floating models. */
 .site-v34 #services .mosaic-tile:not(.mosaic-main) .mosaic-copy {
@@ -435,5 +435,5 @@ article.mosaic-tile .mosaic-copy { position:static; }
     height: 13px;
   }
 }
-.site-v34 .services-v39 { --mosaic-burgundy: linear-gradient(110deg,#223846,#396885); }
+.site-v34 .services-v39 { --mosaic-burgundy: linear-gradient(110deg,#f1f8fc,#e1eff8); }
 @media(max-width:700px){.site-v34 #services.services-v39 .mosaic-main .mosaic-copy { width:60%; } .site-v34 #services.services-v39 .mosaic-main .service-art {width:39%;}}

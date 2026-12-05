@@ -20,15 +20,15 @@ html:has(.site-navigation) {
   gap: clamp(12px, 1.65vw, 30px);
   min-height: 64px;
   padding: 6px clamp(13px, 1.4vw, 24px);
-  border: 1px solid #ffffff0b;
+  border: 1px solid var(--rule);
   border-radius: 21px;
-  background: #232323;
+  background: #fff;
   pointer-events: auto;
   transition: transform .24s cubic-bezier(.22,.61,.36,1), background-color .2s;
 }
 
 .site-navigation[data-compact] .site-navigation-bar {
-  background: #1d1d1d;
+  background: #fff;
   transform: translateY(-4px);
 }
 
@@ -59,7 +59,7 @@ html:has(.site-navigation) {
   display: flex;
   align-items: center;
   min-height: 44px;
-  color: #d5d0ca;
+  color: var(--muted);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -100,10 +100,10 @@ html:has(.site-navigation) {
   padding: 8px;
   overflow: auto;
   overscroll-behavior: contain;
-  border: 1px solid #ffffff14;
+  border: 1px solid var(--rule);
   border-radius: 17px;
-  background: #252525;
-  box-shadow: 0 18px 32px #0005;
+  background: #fff;
+  box-shadow: 0 18px 32px #25313d22;
   list-style: none;
 }
 
@@ -142,7 +142,7 @@ html:has(.site-navigation) {
   gap: 10px;
   padding: 0 15px;
   border-radius: 20px 6px;
-  background: #333;
+  background: #f3f4f3;
   color: var(--ink);
   font-size: 14px;
   font-weight: 600;
@@ -195,10 +195,10 @@ html:has(.site-navigation) {
   overflow: auto;
   overscroll-behavior: contain;
   padding: clamp(14px, 1.8vw, 24px);
-  border: 1px solid #ffffff14;
+  border: 1px solid var(--rule);
   border-radius: 24px;
-  background: #212121;
-  box-shadow: 0 18px 32px #0005;
+  background: #fff;
+  box-shadow: 0 18px 32px #25313d22;
 }
 
 :is(.site-navigation-panel, .site-navigation-service-list) {
@@ -226,7 +226,7 @@ html:has(.site-navigation) {
   align-content: start;
   min-width: 0;
   border-radius: 16px;
-  background: #2a2a2a;
+  background: #fafafa;
 }
 
 .site-navigation-panel > .site-navigation-panel-links,
@@ -243,7 +243,7 @@ html:has(.site-navigation) {
   min-height: 44px;
   padding: 8px 16px;
   border-radius: 13px;
-  color: #d8d4cf;
+  color: var(--text);
   font-size: 15px;
 }
 
@@ -253,7 +253,7 @@ html:has(.site-navigation) {
   min-height: 44px;
   margin: 0;
   padding-inline: 14px;
-  color: #c7c0bc;
+  color: var(--muted);
   font-size: 15px;
   font-weight: 600;
 }
@@ -292,7 +292,7 @@ html:has(.site-navigation) {
 .site-navigation-service-list a:is(:focus-visible, :active),
 .site-navigation-primary > a:is(:focus-visible, :active),
 .site-navigation-dropdown > summary:is(:focus-visible, :active) {
-  background: #414141;
+  background: #edf1f2;
 }
 
 @media (hover: hover) {
@@ -300,13 +300,13 @@ html:has(.site-navigation) {
   .site-navigation-service-list a:hover,
   .site-navigation-primary > a:hover,
   .site-navigation-dropdown > summary:hover {
-    background: #414141;
+    background: #edf1f2;
   }
 }
 
 .site-navigation-panel a[aria-current="page"],
 .site-navigation-service-list a[aria-current="page"] {
-  background: #414141;
+  background: #edf1f2;
 }
 
 @media (min-width: 1101px) and (max-width: 1240px) {
@@ -348,10 +348,10 @@ html:has(.site-navigation) {
     gap: 8px;
     padding: 4px 4px 4px 14px;
     border: 0;
-    box-shadow: inset 0 0 0 1px #ffffff0b;
+    box-shadow: inset 0 0 0 1px var(--rule);
   }
   .site-navigation-menu > summary { padding-inline: 12px; }
-  .site-navigation-menu[open] > summary { background: #414141; }
+  .site-navigation-menu[open] > summary { background: #edf1f2; }
   .site-navigation-phone { display: none; }
 
   .site-navigation:has(.site-navigation-menu[open])::before {
@@ -370,7 +370,7 @@ html:has(.site-navigation) {
     padding: 12px;
     border: 0;
     border-radius: 20px;
-    background: #232323;
+    background: #fff;
   }
 
   .site-navigation-panel > :is(.site-navigation-services, .site-navigation-panel-links) {
@@ -414,7 +414,7 @@ html:has(.site-navigation) {
     gap: 4px;
     padding: 6px;
     border-radius: 15px;
-    background: #2a2a2a;
+    background: #fafafa;
   }
 
   .site-navigation-mobile-contact a {
@@ -429,12 +429,12 @@ html:has(.site-navigation) {
     min-width: 0;
     border-radius: 20px 6px;
     background: var(--accent);
-    color: #fff;
+    color: var(--button-text);
     font-size: 13px;
   }
 
   .site-navigation-mobile-contact .button:is(:hover, :focus-visible) {
-    background: #943642;
+    background: var(--button-hover);
   }
 }
 

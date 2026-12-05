@@ -12,13 +12,13 @@
   unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 :root {
-  color-scheme: dark;
-  --bg: #161616;
-  --panel: #222;
-  --text: #f5f4f2;
-  --muted: #c4c0bb;
-  --dim: #aaa5a0;
-  --rule: #373737;
+  color-scheme: light;
+  --bg: #fff;
+  --panel: #fff;
+  --text: #20282c;
+  --muted: #48545b;
+  --dim: #55636b;
+  --rule: #d7e1e6;
   --button: #9ed5fa;
   --button-hover: #c4e6fb;
   --button-text: #15252f;
@@ -29,11 +29,11 @@
   background: var(--bg);
 }
 :root.blinds {
-  --bg: #181715;
-  --panel: #252421;
-  --muted: #cec7bd;
-  --dim: #b7ad9f;
-  --rule: #423c33;
+  --bg: #fff;
+  --panel: #fff;
+  --muted: #544b40;
+  --dim: #685d50;
+  --rule: #e5ded2;
   --button: #e7bd7d;
   --button-hover: #f6d69d;
   --button-text: #251c10;
@@ -87,8 +87,8 @@ button { cursor: pointer; }
 .button:active { transform: translateY(0); }
 .primary { background: var(--button); color: var(--button-text); }
 .primary:hover { background: var(--button-hover); }
-.secondary { background: #333; color: var(--text); }
-.secondary:hover { background: #404040; }
+.secondary { background: #ecf2f5; color: var(--text); }
+.secondary:hover { background: #dce7ed; }
 .small { min-height: clamp(36px, 3.13vw, 45px); padding-inline: 16px; border-radius: 16px 5px; font-size: .875rem; }
 .hero {
   display: grid;
@@ -205,7 +205,7 @@ dialog {
   background: var(--panel);
   color: var(--text);
 }
-dialog::backdrop { background: #101010c4; }
+dialog::backdrop { background: #25313d55; }
 dialog h2 { font-size: 1.95rem; line-height: 1.14; margin: 0 29px 12px 0; }
 dialog label { display: grid; gap: 6px; margin-top: 16px; }
 dialog input {
@@ -217,10 +217,10 @@ dialog input {
   background: var(--bg);
   color: var(--text);
 }
-.selection { color: var(--button); }
+.selection { color: var(--text); font-weight: 600; }
 .form-note { color: var(--muted); margin-block: 18px 14px; font-size: .875rem; }
-dialog .button { min-height: 46px; }
-.close { position: absolute; right: 12px; top: 12px; width: 38px; height: 38px; border: 0; border-radius: 8px; background: #42403c; color: var(--text); font-size: 1.5rem; }
+dialog .button { min-height: 46px; background: var(--button); color: var(--button-text); }
+.close { position: absolute; right: 12px; top: 12px; width: 38px; height: 38px; border: 0; border-radius: 8px; background: #f1f0ed; color: var(--text); font-size: 1.5rem; }
 .result { margin-bottom: 20px; }
 @media (max-width: 1050px) {
   .top { grid-template-columns: auto 1fr auto; }
@@ -315,7 +315,7 @@ dialog .button { min-height: 46px; }
   font: 600 clamp(34px,3.65vw,64px)/1.07 "CSN Manrope", Manrope, sans-serif;
   letter-spacing: -.05em;
 }
-.product-banner p { max-width: 37ch; margin-top: 21px; font-size: clamp(15px,1.15vw,19px); line-height: 1.55; color: #f0eeea; }
+.product-banner p { max-width: 37ch; margin-top: 21px; font-size: clamp(15px,1.15vw,19px); line-height: 1.55; color: var(--muted); }
 .product-banner-art { position: absolute; inset: -8% 2.5% 3% 49%; overflow: visible; pointer-events: none; }
 .product-banner-art img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center top; }
 @media (max-width: 740px) {
@@ -326,4 +326,4 @@ dialog .button { min-height: 46px; }
   .product-banner p { margin-top: 12px; }
 }
 
-.plastic { --banner-start: #233843; --banner-end: #396785; }
+.plastic { --banner-start: #f6fafc; --banner-end: #e1eff8; }
