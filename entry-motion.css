@@ -1,0 +1,71 @@
+/* The first screen enters without holding the page behind a loading screen. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(html:not(:has(:target))) :where([data-hero-intro], [data-page-intro]) {
+    --hero-intro-ease: cubic-bezier(.22, .61, .36, 1);
+  }
+
+  :where(html:not(:has(:target))) [data-hero-intro] > .hero-copy,
+  :where(html:not(:has(:target))) [data-hero-intro] > .hero-photo,
+  :where(html:not(:has(:target))) [data-page-intro] [data-entry-media] {
+    animation: hero-intro-card .64s var(--hero-intro-ease) backwards;
+  }
+
+  :where(html:not(:has(:target))) [data-hero-intro] > .hero-photo,
+  :where(html:not(:has(:target))) [data-page-intro] [data-entry-media] {
+    animation-delay: .055s;
+  }
+
+  :where(html:not(:has(:target))) [data-hero-intro] .hero-photo > .hero-scene {
+    --hero-intro-x: 14px;
+    --hero-intro-y: 10px;
+    animation: hero-intro-rise .72s .1s var(--hero-intro-ease) backwards;
+  }
+
+  :where(html:not(:has(:target))) [data-hero-intro]:is(:not(.technical-hero), .service-hero-variant) .hero-photo > .hero-scene {
+    --hero-intro-x: 0px;
+    --hero-intro-y: 0px;
+  }
+
+  :where(html:not(:has(:target))) [data-hero-intro] .hero-content h1,
+  :where(html:not(:has(:target))) [data-page-intro] h1 {
+    animation: hero-intro-heading .65s .15s var(--hero-intro-ease) backwards;
+  }
+
+  :where(html:not(:has(:target))) [data-hero-intro] .hero-content > p,
+  :where(html:not(:has(:target))) [data-page-intro] [data-entry-lead] {
+    animation: hero-intro-rise .57s .25s var(--hero-intro-ease) backwards;
+  }
+
+  :where(html:not(:has(:target))) [data-hero-intro] .hero-action > a,
+  :where(html:not(:has(:target))) [data-page-intro] [data-entry-action] {
+    animation: hero-intro-rise .5s .34s var(--hero-intro-ease) backwards;
+  }
+
+  :where(html:not(:has(:target))) [data-hero-intro] .hero-action > a + a {
+    animation-delay: .4s;
+  }
+
+  :where(html:not(:has(:target))) [data-page-intro] .kicker {
+    animation: hero-intro-rise .52s .045s var(--hero-intro-ease) backwards;
+  }
+
+  :where(html:not(:has(:target))) [data-hero-intro] .hero-action > a:focus-visible,
+  :where(html:not(:has(:target))) [data-page-intro] [data-entry-action]:focus-visible {
+    animation: none;
+  }
+}
+
+@keyframes hero-intro-card {
+  from { opacity: .48; translate: 0 15px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes hero-intro-rise {
+  from { opacity: 0; translate: var(--hero-intro-x, 0) var(--hero-intro-y, 12px); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes hero-intro-heading {
+  from { clip-path: inset(-.15em -.15em 100%); translate: 0 10px; }
+  to { clip-path: inset(-.15em -.15em -.25em); translate: 0 0; }
+}

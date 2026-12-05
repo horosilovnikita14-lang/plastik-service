@@ -1,0 +1,439 @@
+
+.services-v39 { font: 400 16px/1.55 "CSN Manrope", Manrope, sans-serif; }
+.mosaic-heading { scroll-margin-top: 85px; }
+.kicker { font-size: 13px; text-transform: uppercase; }
+.mosaic-heading h2, .mosaic-copy h3 { font-weight: 600; }
+.mosaic-tile { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; background: #272727; text-align: left; }
+.mosaic-main {grid-area:main} .mosaic-build {grid-area:build} .mosaic-control {grid-area:control} .mosaic-design {grid-area:design} .mosaic-expertise {grid-area:expertise}
+.mosaic-copy { position:relative; z-index:1; }
+.mosaic-copy h3 { font-size:clamp(25px,2vw,39px); line-height:1.14; letter-spacing:-.04em; }
+.mosaic-copy p { margin-top:18px; max-width:40ch; line-height:1.6; color:#c3bcb7; }
+.service-art { pointer-events:none; }
+button.service-more { border:0; background:transparent; }
+article.mosaic-tile:has(button) { cursor:pointer; }
+article.mosaic-tile button::after { content:""; position:absolute; inset:0; }
+article.mosaic-tile .mosaic-copy { position:static; }
+
+.mosaic-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 35px;
+  margin-bottom: 42px;
+}
+.mosaic-heading .kicker { color: #aaa8a5; font-weight: 400; margin-bottom: 22px; }
+.mosaic-heading h2 { font-size: clamp(38px, 3.7vw, 84px); line-height: 1.1; }
+.mosaic-heading h2 span { color: #aaa8a5; }
+.mosaic-heading > p { font-size: clamp(17px, 1.2vw, 27px); color: #bcbab7; line-height: 1.6; }
+.mosaic-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  grid-template-rows: repeat(2, minmax(325px, auto));
+  gap: clamp(16px, 1.5vw, 32px);
+}
+/* Services only: the accepted grid, with a single link per card. */
+.site-v34 #services .mosaic-tile {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.site-v34 #services .mosaic-tile:focus-visible {
+  outline: 2px solid #f1e8de;
+  outline-offset: 5px;
+}
+.site-v34 #services .service-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  margin-top: 22px;
+  padding: 4px 0;
+  color: #f3ede9;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.site-v34 #services .service-more-arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.site-v34 #services .service-more-arrow svg { width: 18px; height: 18px; }
+@media (hover: hover) {
+  .site-v34 #services .mosaic-tile:hover .service-more-arrow {
+    background: #f3ede9;
+    border-color: #f3ede9;
+    color: #272727;
+  }
+}
+.site-v34 #services .mosaic-tile:focus-visible .service-more-arrow {
+  background: #f3ede9;
+  border-color: #f3ede9;
+  color: #272727;
+}
+/* Broad facades grow from the bottom edge; there are no floating models. */
+.site-v34 #services .mosaic-tile:not(.mosaic-main) .mosaic-copy {
+  padding-bottom: 230px;
+}
+.site-v34 #services .mosaic-build .service-art,
+.site-v34 #services .mosaic-control .service-art {
+  width: calc(100% + 24px);
+  height: auto;
+  aspect-ratio: 3 / 2;
+  right: -12px;
+  bottom: -28px;
+}
+.site-v34 #services .mosaic-design .service-art,
+.site-v34 #services .mosaic-expertise .service-art {
+  width: 95%;
+  height: 255px;
+  right: -9%;
+  bottom: -26px;
+}
+@media (min-width: 1101px) {
+  .site-v34 #services .mosaic-main .service-art {
+    width: 172%;
+    height: 70%;
+    right: -43%;
+    bottom: -28px;
+  }
+}
+@media (min-width: 1800px) {
+  .site-v34 #services .mosaic-tile:not(.mosaic-main) .mosaic-copy {
+    padding-bottom: 290px;
+  }
+  .site-v34 #services .mosaic-design .service-art,
+  .site-v34 #services .mosaic-expertise .service-art { height: 310px; }
+}
+@media (max-width: 1100px) and (min-width: 701px) {
+  .site-v34 #services .mosaic-tile:not(.mosaic-main) .mosaic-copy {
+    padding-bottom: 245px;
+  }
+}
+@media (min-width: 701px) {
+  .site-v34 #services .mosaic-tile.mosaic-build .mosaic-copy,
+  .site-v34 #services .mosaic-tile.mosaic-control .mosaic-copy {
+    padding-bottom: calc(66.6667% + 24px);
+  }
+}
+@media (max-width: 700px) {
+  .site-v34 #services .mosaic-tile:not(.mosaic-main) .mosaic-copy { padding-bottom: 0; }
+  .site-v34 #services .mosaic-main { min-height: 0; }
+  .site-v34 #services .mosaic-main .service-art {
+    width: calc(100% + 54px);
+    height: auto;
+    aspect-ratio: 1.2;
+    right: auto;
+    bottom: 0;
+    margin: 24px -27px 0;
+  }
+  .site-v34 #services .mosaic-main .service-art img { object-fit: cover; }
+  .site-v34 #services .mosaic-build .service-art,
+  .site-v34 #services .mosaic-control .service-art {
+    width: calc(100% + 54px);
+    height: auto;
+    right: auto;
+    bottom: 0;
+    margin: 22px -27px 0;
+  }
+  .site-v34 #services .mosaic-design .service-art,
+  .site-v34 #services .mosaic-expertise .service-art {
+    width: 110%;
+    height: 240px;
+    right: auto;
+    bottom: -20px;
+    margin: 12px -12% 0 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-v34 #services .service-more-arrow { transition: none; }
+}
+
+/* The same burgundy gradient is used on service and stage cards. */
+.site-v34 .services-v39 {
+  --mosaic-burgundy: linear-gradient(105deg, #341c22 0%, var(--accent) 52%, #91323e 100%);
+}
+
+/* Five services in two rows, with no card spanning both rows. */
+.site-v34 #services.services-v39 .mosaic-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-areas: 'main main build build control control' 'design design design expertise expertise expertise';
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+.site-v34 :is(#services, #when-to-start).services-v39 .mosaic-tile {
+  --service-pad: clamp(26px, 2.1vw, 40px);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: auto;
+  padding: var(--service-pad) var(--service-pad) 0;
+}
+.site-v34 :is(#services, #when-to-start).services-v39 .mosaic-tile .mosaic-copy {
+  width: 100%;
+  padding: 0;
+  margin-bottom: 24px;
+}
+.site-v34 :is(#services, #when-to-start).services-v39 .service-art {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(100% + var(--service-pad) * 2);
+  height: auto;
+  aspect-ratio: 1.55;
+  inset: auto;
+  margin: auto calc(var(--service-pad) * -1) 0;
+}
+.site-v34 :is(#services, #when-to-start).services-v39 .service-art img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+/* Wide lower cards keep the text clear of the architecture. */
+.site-v34 #services.services-v39 .mosaic-design {
+  background: var(--mosaic-burgundy);
+}
+.site-v34 #services.services-v39 .mosaic-design,
+.site-v34 #services.services-v39 .mosaic-expertise {
+  min-height: clamp(350px, 27vw, 460px);
+  padding-bottom: var(--service-pad);
+}
+.site-v34 #services.services-v39 .mosaic-design .mosaic-copy,
+.site-v34 #services.services-v39 .mosaic-expertise .mosaic-copy {
+  width: 52%;
+  margin-bottom: 0;
+}
+.site-v34 #services.services-v39 .mosaic-design .service-art,
+.site-v34 #services.services-v39 .mosaic-expertise .service-art {
+  position: absolute;
+  width: 46%;
+  height: 94%;
+  aspect-ratio: auto;
+  right: -1%;
+  bottom: 0;
+  margin: 0;
+}
+.site-v34 #services.services-v39 .mosaic-design .service-art img,
+.site-v34 #services.services-v39 .mosaic-expertise .service-art img {
+  object-position: right bottom;
+}
+@media (min-width: 1101px) {
+  .site-v34 #services.services-v39 .mosaic-expertise .mosaic-copy {
+    width: 46%;
+  }
+  .site-v34 #services.services-v39 .mosaic-expertise .service-art {
+    width: 52%;
+    right: 0;
+    bottom: -10px;
+  }
+}
+@media (min-width: 1800px) {
+  .site-v34 :is(#services, #when-to-start).services-v39 .mosaic-copy h3 { font-size: 34px; }
+}
+@media (max-width: 1100px) {
+  .site-v34 #services.services-v39 .mosaic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'main main' 'build control' 'design expertise';
+  }
+  .site-v34 :is(#services, #when-to-start).services-v39 .mosaic-main {
+    min-height: 320px;
+    padding-bottom: var(--service-pad);
+  }
+  .site-v34 :is(#services, #when-to-start).services-v39 .mosaic-main .mosaic-copy { width: 52%; margin-bottom: 0; }
+  .site-v34 :is(#services, #when-to-start).services-v39 .mosaic-main .service-art {
+    position: absolute;
+    width: 45%;
+    height: 92%;
+    right: -1%;
+    bottom: 0;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+  .site-v34 #services.services-v39 .mosaic-design,
+  .site-v34 #services.services-v39 .mosaic-expertise { min-height: 0; padding-bottom: 0; }
+  .site-v34 #services.services-v39 .mosaic-design .mosaic-copy,
+  .site-v34 #services.services-v39 .mosaic-expertise .mosaic-copy { width: 100%; margin-bottom: 24px; }
+  .site-v34 #services.services-v39 .mosaic-design .service-art,
+  .site-v34 #services.services-v39 .mosaic-expertise .service-art {
+    position: relative;
+    width: calc(100% + var(--service-pad) * 2);
+    height: 270px;
+    inset: auto;
+    margin: auto calc(var(--service-pad) * -1) 0;
+  }
+}
+@media (max-width: 700px) {
+  .site-v34 .services-v39 {
+    --mosaic-burgundy: linear-gradient(145deg, #341c22 0%, var(--accent) 52%, #91323e 100%);
+  }
+  .site-v34 #services.services-v39 .mosaic-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'main' 'build' 'control' 'design' 'expertise';
+    gap: 18px;
+  }
+  .site-v34 :is(#services, #when-to-start).services-v39 .mosaic-tile {
+    --service-pad: 27px;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .site-v34 :is(#services, #when-to-start).services-v39 .mosaic-main .mosaic-copy { width: 100%; margin-bottom: 24px; }
+  .site-v34 :is(#services, #when-to-start).services-v39 .mosaic-main .service-art {
+    position: relative;
+    width: calc(100% + var(--service-pad) * 2);
+    height: auto;
+    inset: auto;
+    margin: auto calc(var(--service-pad) * -1) 0;
+    aspect-ratio: 1.2;
+  }
+  .site-v34 :is(#services, #when-to-start).services-v39 .mosaic-main .service-art img { object-fit: cover; }
+  .site-v34 #services.services-v39 .mosaic-design .service-art,
+  .site-v34 #services.services-v39 .mosaic-expertise .service-art { height: 300px; }
+}
+
+@media(min-width:701px) and (max-width:1100px){
+  .site-v34 :is(#services, #when-to-start).services-v39 .mosaic-grid {
+    gap: clamp(14px, 1.9vw, 20px);
+  }
+
+  .site-v34 :is(#services, #when-to-start).services-v39 .mosaic-tile {
+    --service-pad: clamp(21px, 2.6vw, 28px);
+  }
+
+  .site-v34 :is(#services, #when-to-start).services-v39 .mosaic-copy h3 {
+    font-size: clamp(24px, 2.9vw, 31px);
+    overflow-wrap: break-word;
+  }
+
+  .site-v34 #services.services-v39 :is(.mosaic-design, .mosaic-expertise) .service-art {
+    height: clamp(190px, 25vw, 266px);
+  }
+}
+@media(max-width:700px){
+  .site-v34 :is(.mosaic-heading, .workflow-cards-heading, .collage-heading) {
+    margin-bottom: 18px;
+  }
+
+  .site-v34 .kicker,
+  .site-v34 #workflow .workflow-cards-heading .kicker {
+    margin-bottom: 8px;
+  }
+
+  .site-v34 :is(.mosaic-heading h2, #workflow-title, .projects-heading h2, .technical-faq > h2) {
+    font-size: 30px;
+    line-height: 1.12;
+  }
+  .site-v34 #services.services-v39 .mosaic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "main main" "build control" "design expertise";
+    gap: 9px;
+  }
+
+  .site-v34 #services.services-v39 .mosaic-tile {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 6px;
+    min-height: 0;
+    padding: 0;
+    border-radius: var(--phone-card-radius);
+  }
+
+  .site-v34 #services.services-v39 .mosaic-tile .mosaic-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: auto;
+    margin: 0;
+    padding: 16px 13px 0;
+  }
+
+  .site-v34 #services.services-v39 .mosaic-tile h3 {
+    max-width: none;
+    font-size: 18px;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .site-v34 #services.services-v39 .mosaic-tile p {
+    max-width: none;
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .site-v34 :is(#services, #when-to-start) .service-description-full {
+    display: none;
+  }
+
+  .site-v34 :is(#services, #when-to-start) .service-description-phone[hidden] {
+    display: inline;
+  }
+
+  .site-v34 #services.services-v39 .mosaic-tile .service-art {
+    position: relative;
+    align-self: end;
+    width: 100%;
+    height: 105px;
+    inset: auto;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+
+  .site-v34 #services.services-v39 .mosaic-tile .service-art img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right bottom;
+  }
+
+  .site-v34 #services.services-v39 .mosaic-main {
+    grid-template-rows: auto;
+  }
+
+  .site-v34 #services.services-v39 .mosaic-main .mosaic-copy {
+    padding: 18px 16px 10px;
+  }
+
+  .site-v34 #services.services-v39 .mosaic-main h3 {
+    font-size: 23px;
+    text-wrap: initial;
+  }
+
+  .site-v34 #services.services-v39 .mosaic-main p {
+    max-width: 185px;
+  }
+
+  .site-v34 #services.services-v39 .mosaic-main .service-art {
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: 147px;
+    height: 125px;
+  }
+  .site-v34 #services .service-more {
+    gap: 7px;
+    min-height: 34px;
+    margin-top: auto;
+    padding-block: 7px 0;
+    font-size: 13px;
+  }
+
+  .site-v34 #services .service-more-arrow {
+    width: 26px;
+    height: 26px;
+  }
+
+  .site-v34 #services .service-more-arrow svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+.site-v34 .services-v39 { --mosaic-burgundy: linear-gradient(110deg,#223846,#396885); }
+@media(max-width:700px){.site-v34 #services.services-v39 .mosaic-main .mosaic-copy { width:60%; } .site-v34 #services.services-v39 .mosaic-main .service-art {width:39%;}}
